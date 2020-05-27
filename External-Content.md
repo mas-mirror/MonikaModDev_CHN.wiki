@@ -1,0 +1,92 @@
+All submods, external development, translations, spritepacks, and pianonote packs are listed here.
+
+# TOC
+1. [Submods](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#submods)
+   1. [CaptainHorse](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#captainhorse)
+   2. [multimokia](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#multimokia)
+   3. [zombiepigdragon](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#zombiepigdragon)
+   4. [Others](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#others)
+2. [External](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#external)
+3. [Translations](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#translations)
+   1. [Chinese (Simplified)](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#chinese-simplified)
+   2. [Portuguese (Brazil)](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#portuguese-brazil)
+   3. [Russian](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#russian)
+4. [Sprite Packs](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#sprite-packs)
+5. [Piano Notes](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#piano-notes)
+   1. [Abc2557](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#abc2557)
+   2. [FluffyMuffinMeyer](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#fluffymuffinmeyer)
+   3. [ForceDog](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#forcedog)
+   4. [JmDemisana](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#jmdemisana)
+   5. [KarmaCreations](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#karmacreations)
+   6. [kkrosie123](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#kkrosie123)
+   7. [SamanthaLind](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#samanthalind)
+   8. [Others](https://github.com/Monika-After-Story/MonikaModDev/wiki/External-Content#others-1)
+
+# Submods
+
+## @CaptainHorse
+* [MAS-Additions](https://github.com/CaptainHorse/MAS-Additions) - Adds various feature to MAS, such as MIDI support, facial detection and more.
+
+## @multimokia 
+* [Auto Hair Change](https://github.com/multimokia/MAS-Submods/releases/tag/AHC_2.3.2) - Monika ties her hair up during the day, lets it down during the night on her own.
+* [Font Change](https://github.com/multimokia/MAS-Submods/releases/tag/FC_3.0) - Changes Monika's text into her poem font, along with the history text.
+* [Nightmusic](https://github.com/multimokia/MAS-Submods/releases/tag/NM_2.1.2) - Allows Monika to play a song in the evening while you spend time together. (Read the [readme](https://github.com/multimokia/MAS-Submods/blob/NightMusic/Night%20Music/README.md))
+* [Auto Atmos Change](https://github.com/multimokia/MAS-Submods/releases/tag/AAC_2.0.2) - Makes the weather in MAS match the weather at your location. (Read the [readme](https://github.com/multimokia/MAS-Submods/blob/AutoWeatherChange/README.md))
+* [Auto Sun Times](https://github.com/multimokia/MAS-Submods/releases/tag/AAC_2.0.0) - Merged into Auto Atmos Change
+
+## @zombiepigdragon
+* [Simple Text-to-Speech](https://gist.github.com/zombiepigdragon/c68f556a5ccc2f99b32a9e8b87913997) - A _very_ simple TTS script, still in early beta.
+
+## Others
+* [search link](https://github.com/Monika-After-Story/MonikaModDev/labels/submod)
+
+# External
+* [search link](https://github.com/Monika-After-Story/MonikaModDev/labels/external)
+
+# Translations 
+### Regarding translations
+* all translations are **unofficial**
+* install instructions may or may not be different than ours. Contact the issue creator for help within installing translations.
+
+## Languages
+### Chinese (Simplified):
+* [#5691](https://github.com/Monika-After-Story/MonikaModDev/issues/5691) - by various people
+### Portuguese (Brazil):
+* [external link](https://www.dokidokitraducoes.com/mas)
+### Russian:
+* [#3761](https://github.com/Monika-After-Story/MonikaModDev/issues/3761) - by @SuperRage1274
+* [#3826 ](https://github.com/Monika-After-Story/MonikaModDev/issues/3826) - by @Neko-Monika
+
+# Sprite Packs
+* [search link](https://github.com/Monika-After-Story/MonikaModDev/labels/spritepack)
+
+# Piano Notes
+
+## @Abc2557
+* [#5707](https://github.com/Monika-After-Story/MonikaModDev/issues/5707) - Bonetrousle (no JSON)
+* [#5182](https://github.com/Monika-After-Story/MonikaModDev/issues/5182) - Deck the Halls
+* [#5705](https://github.com/Monika-After-Story/MonikaModDev/issues/5705) - His Theme (Undertale)
+
+## @ForceDog
+* [#5712](https://github.com/Monika-After-Story/MonikaModDev/issues/5712) - Home (Undertale) (using [source](https://github.com/Monika-After-Story/MonikaModDev/issues/5706) from @Abc2557)
+
+## @FluffyMuffinMeyer
+* [#2936](https://github.com/Monika-After-Story/MonikaModDev/issues/2936) - Tetris
+* [#3365](https://github.com/Monika-After-Story/MonikaModDev/issues/3365) - Megalovania
+
+## @JmDemisana
+* [#5546](https://github.com/Monika-After-Story/MonikaModDev/issues/5546) - Back to December
+
+## @KarmaCreations
+* [#5047](https://github.com/Monika-After-Story/MonikaModDev/issues/5047) - Doki Doki Forever
+* [#5103](https://github.com/Monika-After-Story/MonikaModDev/issues/5103) - Jingle Bells (NOTE: slightly broken because of a MAS Piano bug)
+* [#5120](https://github.com/Monika-After-Story/MonikaModDev/issues/5120) - Winter Wonderland
+
+## @kkrosie123
+* [#4483](https://github.com/Monika-After-Story/MonikaModDev/issues/4483) - Music Checklist (Contains links to others)
+
+## @SamanthaLind
+* [#5639](https://github.com/Monika-After-Story/MonikaModDev/issues/5639) - Everything's Alright
+
+## Others
+* [search link](https://github.com/Monika-After-Story/MonikaModDev/labels/pianonotes)
