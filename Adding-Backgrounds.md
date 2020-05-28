@@ -1,44 +1,44 @@
-### Welcome to a complete newbie's guide to the MAS location system!
-_This guide is intended for those who have little to no coding background. If you have more experience, feel free to skim through for what info/steps you need!_
+### 欢迎使用MAS定位系统的完整新手指南！
+_本指南适用于几乎没有编程经验的人。如果您有更多经验，请随时浏览所需的信息/步骤！_
 
-**Important!:** For the sake of simplicity, I am going to be referring to the main folder where MAS is kept as _DDLC_. Yours may be named differently (such as DDLC-1.1.1-pc) depending on the version of DDLC you're running or if you renamed the file. It can be any name, just know that it will be referred to as such in this tutorial.
-
-
-### Step 1: Folders and Files You Need To Know
-This step is most important if you have never added any submods or altered any graphics in MAS. For adding backgrounds, we are going to need to understand just **two** file directories inside MAS.
-
-The first thing we're doing to do is set up a submod folder. This is where you'll keep any RPYs we make later in this tutorial. This will be located in the **_game_** folder of DDLC. So this directory would look like `DDLC/game/submods`. It should be empty unless you have already added other submods, of course!
-
-The second file we're going to look at is **_DDLC/game/mod_assets/location_**. If you look inside this folder, you will see other folders inside, such as one for the spaceroom. We're not going to edit the spaceroom files, but we will be going back to them as a reference point and template for our new locations.
+**重要！:** 为了简单起见，我将把 MAS 的主文件夹称为 _DDLC_。你的文件夹可能会有不同的名称（比如DDLC-1.1.1.1-pc），这取决于你运行的DDLC版本，或者你是否重命名了文件。它可以是任何名字，只要知道在本教程中会这样称呼它就可以了。
 
 
-### Step 2: Images and Editing
-I'm assuming if you are reading this tutorial, you have an image already that you would like to use as your background. For the sake of this tutorial I'll be using [MC's room, which you can find on the DDLC wiki](https://vignette.wikia.nocookie.net/doki-doki-literature-club/images/e/ec/Protagonist_Bedroom.jpg/revision/latest?cb=20180101023322).
+### 步骤1：您需要知道的文件夹和文件
+如果您从未在MAS中添加任何子模块或更改任何图形，则此步骤非常重要。为了增加背景，我们将只需要了解MAS中的**两个**文件目录。
 
-Looking inside the spaceroom folder, you might notice that there are a lot of variants of the spaceroom image in there! Ones for different times of day and different kinds of weather.
+我们要做的第一件事是设置一个submod文件夹。在这里，您将保留我们在本教程后面进行的所有RPY。这将位于DDLC的**_game_**文件夹中。因此，该目录看起来像`DDLC/game/submods`。当然，除非您已经添加了其他子Mod，否则它应该为空！
 
-If you would like, you can use all of these different variants to make your background dynamically change with each weather type!
-However, the only ones that are **absolutely required** are a day and night version. Once you have those versions, you're ready for the next step!
+我们要查看的第二个文件是**_DDLC/game/mod_assets/location_**。如果您在此文件夹中查看，您将在其中看到其他文件夹，例如一个用于太空室的文件夹。我们不会编辑太空室文件，但是我们将回到它们作为新位置的参考点和模板。
 
-Some things you might want to know for your image editing:
-- If you would like your night edits to look uniform with the spaceroom, the [justtwilight.psd](https://drive.google.com/open?id=1Sl_kq2EgGbpnefvoUnjws2PMYyNWU9On) filter is what you're looking for.
-- You should make sure that your images are the same size/resolution to the spaceroom files (1280x720). This is not strictly necessary, but an oddly-sized image may cause graphical glitches or fuzzy resolution.
-- Your images should be saved in a format which renpy can use when creating image tags.
 
-### Step 3: Image Names and Folders
-From this point, file locations and names are going to become very important! This is because when we do the coding part, we'll need to tell MAS which files to use for our new backgrounds.
+### 步骤2：图像和编辑
+我假设如果您正在阅读本教程，那么您已经有一张图像想要用作背景。为了本教程的缘故，我将使用 [MC的房间，您可以在DDLC Wiki上找到它](https://vignette.wikia.nocookie.net/doki-doki-literature-club/images/e/ec/Protagonist_Bedroom.jpg/revision/latest?cb=20180101023322).
 
-We're going to go back to the `DDLC/game/mod_assets/location` file now. Then we're going to make a folder with the name of whatever location you want to use. Inside this folder, we're going to add your day and night variants (and other weathers if you have them.)
-Then we're going to make the names match the files in the _**spaceroom**_ folder.
+在spaceroom文件夹中查看时，您可能会注意到其中有很多spacespace图像变体！适用于一天中的不同时间和不同类型的天气。
 
-**For example, the default night spaceroom image is called `spaceroom-n.png`
-My bedroom file would then be `bedroom-n.png`**
+如果愿意，您可以使用所有这些不同的变体来使背景随每种天气类型而动态变化！
+但是，唯一“绝对需要”的是白天和黑夜版本。有了这些版本之后，就可以准备下一步了！
 
-So at the end of this, I have `DDLC/game/mod_assets/location/bedroom` which contains `bedroom.png` and `bedroom-n.png`.
+您可能需要了解一些有关图像编辑的知识：
+-如果您希望夜晚的编辑与太空室保持一致，则 [justtwilight.psd](https://drive.google.com/open?id=1Sl_kq2EgGbpnefvoUnjws2PMYyNWU9On) 筛选器是您要寻找的。 *(这是Google Drive，国内无法访问)
+- 您应该确保图像的大小/分辨率与空间文件（1280x720）相同。这不是严格必要的，但是奇数大小的图像可能会导致图形故障或模糊分辨率。
+- 您的图像应以renpy在创建图像标签时可以使用的格式保存。
 
-### Step 5: Coding Your New Room
+### 步骤3：映像名称和文件夹
+从这一点来看，文件位置和名称将变得非常重要！这是因为当我们进行编码时，我们需要告诉MAS哪些文件用于我们的新背景。
 
-If we look at the `zz_backgrounds.rpy` we see that there's a framework in place to set up backgrounds that looks a little something like this:
+现在，我们将回到`DDLC/game/mod_assets/location`文件。然后，我们将使用您要使用的任何位置的名称创建一个文件夹。在此文件夹中，我们将添加您的日夜变体（如果有变体，还会添加其他天气）。
+然后，使名称与_**spaceroom**_文件夹中的文件匹配。
+
+**例如，默认的夜间太空室图像称为`spaceroom-n.png`。
+我的卧室文件将是 `bedroom-n.png`**
+
+所以到此为止，我有`DDLC/game/mod_assets/location/bedroom`，其中包含`bedroom.png`和`bedroom-n.png`。
+
+### 步骤5：为新房间编码
+
+如果我们查看`zz_backgrounds.rpy`，就会发现有一个框架可以用来设置背景，看起来像这样：
 ```renpy
         def __init__(
             self,
@@ -60,30 +60,30 @@ If we look at the `zz_backgrounds.rpy` we see that there's a framework in place 
             exit_pp=None
         )
 ```
-That looks really daunting, I know! But rest assured, these are actually very easy to understand when we break it down. Explanations are even provided on the file for what each one does, and we can compare to the spaceroom if we need a reference.
-To make it even simpler, I'm going to break it down into pieces.
+我知道那看起来真令人生畏！但是请放心，当我们分解这些内容时，它们实际上非常容易理解。文件中甚至还提供了每个人的解释，如果需要参考，我们可以将其与太空室进行比较。
+为了使其更简单，我将其分解为多个部分。
 
-Take that big wall of code and paste it into a new notepad file. This is going to become the RPY file where you list your locations.
+整理一下代码，将其粘贴到新的记事本文件中。这将成为您列出位置的RPY文件。
 
-For best practice, it is best to initialize backgrounds at the `init -1` level. And if we'd like to use this later in our own things, then we should:
+为了获得最佳实践，最好在“ init -1”级别初始化背景。如果我们以后想在自己的东西中使用它，那么我们应该：
 ```renpy
 init -1 python:
     mas_background_submod_bedroom = MASBackground(
 ```
-(Since this is a bedroom background, we'll just name this variable `mas_background_submod_bedroom` in order to keep this variable unique)
+(由于这是卧室背景，因此我们将其命名为“mas_background_submod_bedroom”，以使其保持唯一性)
 
-Now, to fill in the data:
-(self is never something to be filled out, so we'll move onto the rest of the fields)
+现在，填写数据：
+（自我永远都不会被填充，因此我们将继续研究其他领域）
 ```renpy
             background_id,
             prompt,
 ```
 
-`background_id` should be the name of whatever your background is. This must be a unique name, so just don't name it _spaceroom_ or anything else which may use the name in the future.
+`background_id` 应该是您背景的名字。该名称必须是唯一名称，因此请勿使用_spaceroom_或其他将来可能使用该名称的名称。
 
-`prompt` is the name that will show up on the location list inside MAS. You can name this whatever you like, such as "Bedroom" or "Your Room"
+`prompt` 是将显示在MAS内部位置列表中的名称。您可以随意命名，例如“Bedroom”或“Your Room”
 
-So, we should currently have inside your new file:
+因此，我们目前应该在您的新文件中：
 ```renpy
 init -1 python:
     mas_background_submod_bedroom = MASBackground(
@@ -91,11 +91,11 @@ init -1 python:
         "Bedroom",
 ```
 
-Next we're going to look at a bigger chunk of the code.
+接下来，我们将研究更大一部分的代码。
 
-These are for the images used for the different times of day and weathers.
+这些是用于一天中不同时间和天气的图像。
 
-NOTE: that everything *after* `image_night` already has a value of `None` assigned to it. This means that they are not required.
+注意：在“ image_night”之后的所有内容都已经分配了“None”的值。这意味着它们不是必需的。
 
 ```renpy
             image_day,
@@ -108,9 +108,9 @@ NOTE: that everything *after* `image_night` already has a value of `None` assign
             image_snow_night=None,
 ```
 
-If you have only a day and night variant, the only ones you need to change are `image_day` and `image_night`. These can be any label you want to use, for the sake of this tutorial I'm just going to use **submod_bedroom** and **submod_bedroom_n**.  
+如果只有昼夜变体，则只需更改“image_day”和“image_night”即可。这些可以是您要使用的任何标签，出于本教程的目的，我将仅使用**submod_bedroom**和**submod_bedroom_n**。
 
-If you only have day and night variants, your file will look like this so far:
+如果您只有昼夜变体，那么到目前为止，您的文件将如下所示：
 ```renpy
 init -1 python:
     mas_background_submod_bedroom = MASBackground(
@@ -120,32 +120,32 @@ init -1 python:
         "submod_bedroom_n",
 ```
 
-If you have other weather variants, the format is going to change a little. Rather than entirely replace the line with your image name, you're going to replace the **None** with your image name.
-For example, 
+如果您还有其他天气变化，格式将略有变化。与其使用您的图片名称完全替换该行，不如将您的图片名称替换为“无”。
+例如，
 `            image_rain_day=submod_bedroom_rain,`
 
-If you don't have a weather variant, you can ignore that line or delete it entirely.
+如果您没有天气变体，则可以忽略该行或将其完全删除。
 
-We're almost set now, but there are a few more important lines.
+我们现在快要准备好了，但是还有一些重要的内容。
 ```renpy
             hide_calendar=False,
             hide_masks=False,
             disable_progressive=None,
 ```
-`hide_calendar` does exactly what it sounds like. If you don't want your background to include the calendar, you will set this to `hide_calendar=True`
+`hide_calendar`的作用和听起来一样。如果你不希望你的背景包含日历，你将设置为`hide_calendar=True`。
 
-`hide_masks` is important if you have transparent parts of the background that you would want to see the weather through, such as windows. If it is set to `hide_masks=False`, you will be able to see weather. 
-My bedroom background does not have any windows, so I will be setting mine to `hide_masks=True`
+如果您希望在背景中看到透明的部分（例如窗户），则“hide_masks”非常重要。如果将其设置为“ hide_masks = False”，则可以看到天气。
+我的卧室背景没有任何窗户，因此我将其设置为`hide_masks = True`。
 
-NOTE: this does NOT disable progressive weather or weather entirely (if it was raining prior to switching to this background, it will still be raining while in it), though.
+注意：这不会禁用渐进式天气或完全禁用天气（如果在切换到此背景之前正在下雨，则在此期间仍会下雨）。
 
 
-`disable_progressive` has to do with progressive weather. If you want the weather to never change while you are in this location, you would set it as `disable_progressive=True`
-I still would like to occasionally hear rain while in the bedroom, so I will be setting it to `disable_progressive=False`
+`disable_progressive`与渐进式天气有关。如果您希望在此期间天气永远不会改变，可以将其设置为“disable_progressive = True”
+我仍然希望偶尔在卧室里听到下雨声，因此我将其设置为`disable_progressive = False`。
 
-NOTE: when switching to a background with this flag set to `True`, weather will *automatically* be set to default (Clear)
+注意：当将此标志设置为“True”时切换到背景时，天气会自动自动设置为默认值（clear）
 
-So now my file looks like this:
+所以现在我的文件看起来像这样：
 ``` renpy
 init -1 python:
     mas_background_submod_bedroom = MASBackground(
@@ -158,20 +158,20 @@ init -1 python:
         disable_progressive=False,
 ```
 
-Now we're in the final few lines!
+现在我们进入最后几行！
 ``` renpy
             unlocked=False,
             entry_pp=None,
             exit_pp=None
     )
 ```
-`unlocked` is pretty simple--we want this background to be unlocked, so we set it as `unlocked=True`
+`unlocked`非常简单-我们希望将此背景解锁，因此我们将其设置为`unlocked = True`。
 
-`entry_pp` and `exit_pp` have to do with programming points. These are used to code additional changes such as locking/unlocking topics when loading into a particular background or any other actions you may want to do when transitioning into/out of the background. These are optional and unnecessary for a basic background change.
+“entry_pp”和“exit_pp”与编程点有关。这些用于编码其他更改，例如在加载到特定后台时锁定/解锁主题，或在过渡到后台或从后台移出后台时可能要执行的任何其他操作。这些是可选的，对于基本的背景更改而言是不必要的。
 
-Make sure you keep that `)` at the end to close things up.
+确保结束时保留`)`。
 
-So my bedroom file now looks like
+所以我的卧室文件现在看起来像
 
 ``` renpy
 init -1 python:
@@ -186,18 +186,18 @@ init -1 python:
         unlocked=True
     )
 ```
-We only have _one last thing_ to add and we're done.
-We just need to show MAS where to find our images. It already knows that everything will be somewhere in the **game** file, so we only need to direct it from **mod_assets** onward.
+我们只需要添加 _最后一件事_ 就可以了。
+我们只需要告诉MAS在哪里可以找到我们的图片。它已经知道所有的东西都在**game**文件中的某个地方，所以我们只需要从**mod_assets**开始引导它。
 
-We're going to use whatever labels you used for `image_day`, `image_night` and other weather variants if you have them. Mine looks like this
+我们将使用你在 "image_day"、"image_night "和其他天气变量的标签，如果你有的话。我的看起来是这样的
 ``` renpy
 image submod_bedroom = "mod_assets/location/bedroom/bedroom.png"
 image submod_bedroom-n = "mod_assets/location/bedroom/bedroom-n.png"
 ```
 
-NOTE: That it is absolutely possible to use a `Movie` or `ATL` for your image tag as well. Though there will likely be performance drops as a result of doing so.
+注意：绝对有可能对图像标签也使用“Movie”或“ATL”。尽管这样做可能会导致性能下降。
 
-This can be placed right below your location code. My final file looks like this:
+这个可以放在你的位置代码下面。我最终的文件是这样的。
 ```renpy
 init -1 python:
     mas_background_submod_bedroom = MASBackground(
@@ -215,6 +215,6 @@ image submod_bedroom = "mod_assets/location/bedroom/bedroom.png"
 image submod_bedroom_n = "mod_assets/location/bedroom/bedroom-n.png"
 ```
 
-Save this as a `.rpy` file and pop it into your `DDLC/game/submods` folder.
+将此文件保存为`.rpy`文件，并将其放入到你的`DDLC/game/submods`文件夹中。
 
-### Now, at long last, you can start up MAS, and enjoy your new background!
+### 现在，终于可以启动MAS，享受您的新背景了！
