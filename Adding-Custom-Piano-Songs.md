@@ -1,18 +1,18 @@
-Version 0.8.4 added support for custom piano songs in the piano mini-game. 
+0.8.4版增加了对迷你钢琴游戏中自定义钢琴歌曲的支持。
 
-# TOC
-1. [JSON Format](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Custom-Piano-Songs#the-format)
-   1. [JSON Format description](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Custom-Piano-Songs#object-explanation)
-   2. [Piano Note-Key Map](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Custom-Piano-Songs#notes)
-2. [JSON Location](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Custom-Piano-Songs#location)
-3. [Troubleshooting JSONs](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Custom-Piano-Songs#checking-for-correctness)
-4. [Known Issues](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Custom-Piano-Songs#known-issues)
-5. [Submitting Piano Songs](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Custom-Piano-Songs#submitting-piano-songs)
+# 目录
+1. [JSON格式](#格式)
+   1. [JSON格式说明](#对象说明：)
+   2. [钢琴音符键图](#音符配对表)
+2. [JSON位置](#位置)
+3. [JSON疑难解答](#检查正确性)
+4. [已知的问题](#已知的问题)
+5. [提交钢琴歌曲](#提交钢琴歌曲)
 
-# The Format
+# 格式
 
-All Piano songs are stored in text files in [JSON](https://www.json.org) format.
-Here's an example of how a (very short) piano song is notated in JSON:
+所有钢琴歌曲都以[JSON](https://www.json.org)格式存储在文本文件中。
+这是一个如何用JSON标记（很短的）钢琴歌曲的示例：
 ```json
 {
     "name": "Song name",
@@ -70,57 +70,57 @@ Here's an example of how a (very short) piano song is notated in JSON:
 }
 ```
 
-## Object Explanation:
-### Main name/value pairs:
-* `name`: (`string`) name of the song
-    - **must be unique** 
-    - This is also shown to the player in the Piano song menu
-* `verse_list`: (`list`) list of indexes (`int`) where each verse starts
-    - verses are like checkpoints. They are the reason why you don't have to start Your Reality from the beginning when you make a mistake.
-    - the index should be the location of note-phrase in `pnm_list` that represents a start of a verse
-    - this uses 0-indexing
-* `pnm_list`: (`list`) list of note phrases (`object`)
-    - each note phrase is an object, name/value pairs are described below
-* `_comment`: ignored field useful for adding comments
+## 对象说明：
+### 主要名称/值对：
+* `name`: (`string`) 歌曲名称
+    - **必须是唯一的** 
+    - 这也会在钢琴歌曲菜单中显示给玩家
+* `verse_list`: (`list`) 索引清单 (`int`) 诗句的开头
+    - 诗句就像检查点。这就是为什么您在犯错时不必从头开始的原因。
+    - 索引应该是 "pnm_list"中代表诗句开头的注音组的位置。
+    - 这使用0索引
+* `pnm_list`: (`list`) 音符组列表 (`object`)
+    - 每个音符组是一个对象，名称/值对如下所述
+* `_comment`: 被忽略的字段，用于添加音符
 
-`name`, `verse_list`, and `pnm_list` are all **required**.
-There are additional params that are meant for internal use only or are not ready for release. For more info on those, see the top of `zz_pianokeys`
+`name`, `verse_list`, 和 `pnm_list` 都是 **必须的**。
+还有其他一些参数，仅供内部使用或尚未准备好发布。有关这些的更多信息，请参见`zz_pianokeys`的顶部。
 
-### Note Phrase name/value pairs:
-* `text`: (`string`) text Monika will say during these set of notes
-* `style`: (`string`) style to apply to the text
-    - `monika_credits_text` is the one the stock songs use. You can use other styles, but this is probably the best one.
-* `notes`: (`list`) list of notes for this phrase
-    - see below for info on notes
-* `postnotes`: (`list`) list of optional notes that can be played after the `notes`
-    - these are used to ensure smooth transitions from one note phrase to another
-    - see below for info on notes
-* `express`: (`string`) sprite code to display during this note phrase
-    - this is only shown **as the notes are being played**
-* `postexpress`: (`string`) sprite code to display when the note phrase is successfully played
-    - this is shown **after the notes are played**
-    - this is also shown while postnotes are played
-* `ev_timeout`: (`float`) number of seconds to wait before timing out input / assuming a missed note / resetting verse
-    - mainly used to setup a larger timing window for user input leading into this note phrase
-    - if not provided, the default timeout of either 1.0 (no song) or 3.0 (during song) is used
-* `vis_timeout`: (`float`) number of seconds to wait before resetting Monika's expression / remove visual lyric
-    - mainly used to extend either Monika's expression or the visual lyric for an amount of time before visual reset
-    - this does **not** extend into the next note phrase if the player begins input for the next phrase
-    - if not provided, the default timeout of either 2.5 (no song) or 4.0 (during song) is used
-* `verse`: (`int`) verse index this note phrase belongs to
-    - this **must** match a number in `verse_list`
-* `posttext`: (`bool`) true means the visual lyric will remain visible after the note phrase is completed
-    - default behavior (false) is to hide the lyric right after the note phrase is completed.
-    - this **respects** the `vis_timeout` setting
-* `_comment`: ignored field useful for adding comments
+### 注意组名称/值对：
+* `text`: (`string`) 在这组笔记中，莫妮卡会说的
+* `style`: (`string`) 应用于文本的样式
+    - `monika_credits_text` 是库存歌曲中使用的一种。你可以使用其他风格，但这可能是最好的风格。（没看懂
+* `notes`: (`list`) 此组的音符列表
+    - 请参阅下面的音符信息
+* `postnotes`: (`list`) 可以在`notes`之后播放的可选音符列表
+    - 这些用于确保从一个音符组到另一个音符组的平稳过渡
+    - 请参阅下面的音符信息
+* `express`: (`string`) 在此音符组中显示的精灵代码
+    -仅在当 **那个音符被演奏时** 显示
+* `postexpress`: (`string`) 当成功播放音符组时显示的精灵代码
+    - **在演奏音符后显示**
+    - 播放后记时也会显示
+* `ev_timeout`: (`float`) 超时输入之前等待的秒数（假设缺少音符）/重置韵律
+    - 主要用于设置更大的计时窗口，以供用户输入此音符组
+    - 如果未提供，则使用默认超时（1.0（无歌曲）或3.0（歌曲期间））
+* `vis_timeout`: (`float`) 重置莫妮卡的表情/删除视觉歌词之前要等待的秒数
+    - 主要用于在视觉重置之前将Monika的表达或视觉歌词扩展一段时间
+    - 如果玩家开始输入下一个组，这**不会**扩展到下一个音符组
+    - 如果未提供，则使用默认超时值2.5（无歌曲）或4.0（歌曲期间）
+* `verse`: (`int`) 该音符组所属的诗句索引
+    - 这个**必须匹配**`verse_list`中的一个数字
+* `posttext`: (`bool`) true表示音符组完成后，视觉歌词仍然可见
+    - 默认行为（false）是在音符组完成后立即隐藏歌词。
+    - 尊重vis_timeout设置
+* `_comment`: 被忽略的字段，用于添加注 释
 
-`text`, `style`, and `notes` are all **required**.
-There are additional params that are meant for internal use only or are not ready for release. For more info on those, see the top of `zz_pianokeys`
+`text`, `style`, 和`notes`都是必填项。
+还有其他一些参数，仅供内部使用或尚未准备好发布。有关这些的更多信息，请参见zz_pianokeys的顶部。
 
-### Notes
-Notes are just strings. Here are the available notes: (They correspond to actual piano notes)
+### 音符配对表
+音符只是字符串。以下是可用的音符：（它们对应于实际的钢琴音符）
 
-| Notes | Default key |
+| 音符String | 默认键 |
 | --- | --- |
 | F4 | q |
 | F4SH | 2 |
@@ -143,26 +143,27 @@ Notes are just strings. Here are the available notes: (They correspond to actual
 | B5 | [ |
 | C6 | ] |
 
-# Location
-Custom piano songs should be stored in `piano_songs/` with a filename of `songname.json`
+# 位置
+自定义钢琴歌曲应以“songname.json”命名并存储在“piano_songs /”中。
 
-# Checking for Correctness
-Warnings and errors in piano JSONs are logged to the file `pnm.txt`. The logging is fairly descriptive and should be enough to troubleshoot issues. The log is **not** guaranteed to be written during gameplay. The best way to check your files is to launch then quit. 
+# 检查正确性
+钢琴JSON中的警告和错误记录到文件“pnm.txt”中。日志记录是描述性的，应该足以解决问题。不保证在游戏过程中记录日志。检查文件的最佳方法是先启动然后退出。
 
-**MAS (and the piano minigame) will still run even if your piano JSON is invalid.** 
-Songs that failed to load properly are ignored.
+**即使您的钢琴JSON无效，MAS（和迷你钢琴游戏）仍将运行。**
 
-# Known Issues
-Song data regarding wins / passes / fails are stored internally and organized by song name. Once you've passed a song with a certain name, that song will always appear in play a song even if **the underlying JSON is not the same.** We are not planning to fix this since it would probably require a rewrite of how we store the data.
+无法正确加载的歌曲将被忽略。
 
-# Submitting Piano Songs
-Made a song for Monika to sing when using the piano?
+# 已知的问题
+有关Win/Pass/Fail的歌曲数据在内部存储，并按歌曲名称组织。一旦您传递了具有特定名称的歌曲，该歌曲将始终出现在播放歌曲中，即使**基础JSON不相同。**我们不打算修复此问题，因为它可能需要重写存储数据的方式。
 
-Follow these instructions to submit them. Note that we most likely will **not** be adding anymore songs officially, but we will be compiling JSONs and releasing them in a pianonote pack. (Similar to spritepacks).
+# 提交钢琴歌曲
+演唱了Monika演唱时用的歌吗？
 
-To submit a piano song:
-1. Make an issue
-2. Attach the JSON to the issue. If the file is too large, then link it to the issue.
-3. Include the text `#3765` in the issue.
+请按照以下说明进行提交。请注意，我们很可能不会正式添加歌曲，但我们将编译JSON并将其发布在钢琴包中。 （类似于spritepacks）。
 
-You can also submit just the notes, however that will delay its inclusion into the piano notes packs.
+提交钢琴曲：
+1. 发表Issues
+2. 将JSON附加到问题。如果文件太大，请将其链接到问题。
+3. 在Issues提到Issue`#3765`。
+
+您也可以只提交音符，但这会延迟将其包含在钢琴音符包中。
